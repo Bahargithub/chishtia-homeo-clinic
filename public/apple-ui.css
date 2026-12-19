@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Apple-Inspired Design System — Chishtia Homeo Clinic
+   Minimalist, translucent glass, hairline borders, SF-style hierarchy &
+   botanical emerald accents.
+   ========================================================================== */
+
+:root {
+  --apple-bg: #f4faf7;
+  --apple-surface: #ffffff;
+  --apple-surface-alt: #f9fdfb;
+  --apple-ink: #0f241d;
+  --apple-ink-secondary: #4b635a;
+  --apple-ink-tertiary: #6e857c;
+  --apple-border: rgba(5, 150, 105, 0.12);
+  --apple-border-strong: rgba(5, 150, 105, 0.24);
+  --apple-accent: #059669;
+  --apple-accent-hover: #047857;
+  --apple-accent-soft: rgba(5, 150, 105, 0.1);
+  --apple-blue: #0071e3;
+  --apple-radius-card: 24px;
+  --apple-radius-control: 14px;
+  --apple-shadow-sm: 0 2px 12px rgba(6, 78, 59, 0.04), 0 1px 3px rgba(6, 78, 59, 0.04);
+  --apple-shadow-card: 0 10px 32px rgba(6, 78, 59, 0.06), 0 1px 4px rgba(6, 78, 59, 0.04);
+  --apple-shadow-float: 0 24px 60px rgba(4, 57, 39, 0.22), 0 4px 16px rgba(4, 57, 39, 0.08);
+  --apple-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  background-color: var(--apple-bg);
+  color: var(--apple-ink);
+  font-feature-settings: 'tnum' on;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, .font-bold, .font-semibold {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted Translucent Navigation Bar */
+.apple-glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(5, 150, 105, 0.12);
+}
+
+.apple-glass-dark {
+  background: rgba(4, 47, 34, 0.94);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* Elevated Apple Cards */
+.apple-card {
+  background: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: var(--apple-radius-card);
+  box-shadow: var(--apple-shadow-card);
+}
+
+.apple-subcard {
+  background: var(--apple-surface-alt);
+  border: 1px solid var(--apple-border);
+  border-radius: 20px;
+}
+
+.apple-hero-card {
+  background: linear-gradient(135deg, #043927 0%, #065f46 52%, #047857 100%);
+  border: 1px solid rgba(167, 243, 208, 0.25);
+  border-radius: 28px;
+  box-shadow: 0 22px 52px rgba(4, 57, 39, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Apple Inputs & Selects */
+.apple-input {
+  background-color: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+  color: var(--apple-ink);
+  transition: border-color 0.2s var(--apple-ease), box-shadow 0.2s var(--apple-ease), background-color 0.2s var(--apple-ease);
+}
+
+.apple-input:hover {
+  border-color: #b8b8bf;
+}
+
+.apple-input:focus {
+  outline: none;
+  border-color: var(--apple-accent);
+  box-shadow: 0 0 0 3.5px rgba(5, 150, 105, 0.16);
+}
+
+/* Tactile Pill Buttons */
+.apple-pill-btn {
+  border-radius: 9999px;
+  transition: all 0.22s var(--apple-ease);
+}
+
+.apple-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.apple-primary-btn {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: all 0.24s var(--apple-ease);
+}
+
+.apple-primary-btn:hover {
+  background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.apple-primary-btn:active {
+  transform: scale(0.985);
+}
+
+/* Segmented Tabs (Admin Dashboard) */
+.apple-segmented {
+  background: rgba(118, 118, 128, 0.12);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tab-btn {
+  border-radius: 10px;
+  color: #515154;
+  transition: all 0.22s var(--apple-ease);
+}
+
+.tab-btn:hover:not(.tab-active) {
+  background: rgba(255, 255, 255, 0.55);
+  color: #1d1d1f;
+}
+
+.tab-active {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Interactive Slot Chips */
+.slot-chip {
+  border-radius: 14px !important;
+  border-color: rgba(0, 0, 0, 0.09) !important;
+  transition: all 0.22s var(--apple-ease) !important;
+}
+
+.slot-chip:hover:not(.selected) {
+  border-color: rgba(5, 150, 105, 0.45) !important;
+  background-color: #f0fdf4 !important;
+  transform: translateY(-1px);
+}
+
+.slot-chip.selected {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
+  color: #ffffff !important;
+  border-color: #047857 !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25) !important;
+}
+
+/* Interactive Symptom Badges */
+.badge-btn {
+  border-radius: 9999px !important;
+  transition: all 0.2s var(--apple-ease);
+}
+
+.badge-btn:hover {
+  transform: translateY(-1px);
+}
+
+.badge-btn:active {
+  transform: scale(0.96);
+}
+
+/* Doctor Hover Preview */
+.doctor-hover-container {
+  position: relative;
+}
+
+.doctor-hover-preview {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.94) translateY(8px);
+  transition: opacity 0.25s var(--apple-ease), transform 0.25s var(--apple-ease), visibility 0.25s;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.doctor-hover-container:hover .doctor-hover-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
+}
+
+/* Apple Modal Sheet Backdrop */
+.apple-modal-backdrop {
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.apple-modal-sheet {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 28px;
+  box-shadow: var(--apple-shadow-float);
+}
+
+/* Subtle Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+/* Interactive Treatment Bento Cards */
+.apple-treatment-card {
+  background: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: 20px;
+  box-shadow: var(--apple-shadow-sm);
+  transition: transform 0.25s var(--apple-ease), box-shadow 0.25s var(--apple-ease), border-color 0.25s var(--apple-ease);
+}
+
+.apple-treatment-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(5, 150, 105, 0.42);
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.1), 0 2px 6px rgba(5, 150, 105, 0.05);
+}
+
+/* Medical Trust Badge Cards */
+.medical-trust-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(5, 150, 105, 0.14);
+  border-radius: 18px;
+  box-shadow: var(--apple-shadow-sm);
+  transition: transform 0.2s var(--apple-ease), border-color 0.2s var(--apple-ease);
+}
+
+.medical-trust-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(5, 150, 105, 0.32);
+}
+
+/* FAQ Accordion Smooth Expand */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s var(--apple-ease);
+}
+
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 0.25s var(--apple-ease);
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Mobile Sticky Frosted Bottom Action Bar */
+.apple-mobile-bar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--apple-border);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* Print cleanups */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
