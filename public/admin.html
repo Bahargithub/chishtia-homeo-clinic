@@ -133,47 +133,47 @@
       <!-- ================= 1. APPOINTMENTS TAB ================= -->
       <div id="tabContent-appointments" class="tab-content space-y-6">
         
-        <!-- KPI Bento Grid -->
+        <!-- KPI Bento Grid (Interactive Quick Filters) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="apple-card p-5 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
+          <button type="button" onclick="document.getElementById('filterStatus').value='All'; setDateToday();" class="apple-card p-5 flex items-center gap-4 text-left hover:-translate-y-0.5 hover:border-sky-300 transition-all duration-200 cursor-pointer group">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 ring-1 ring-sky-500/20 text-sky-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <i data-lucide="calendar" class="w-6 h-6"></i>
             </div>
             <div>
               <p class="text-xs font-medium text-[#6e6e73]">আজকের মোট শিডিউল</p>
               <h3 class="text-2xl font-bold text-[#1d1d1f] tabular-nums tracking-tight" id="statTodayTotal">০</h3>
             </div>
-          </div>
+          </button>
 
-          <div class="apple-card p-5 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+          <button type="button" onclick="document.getElementById('filterStatus').value='Pending'; loadAppointments();" class="apple-card p-5 flex items-center gap-4 text-left hover:-translate-y-0.5 hover:border-amber-300 transition-all duration-200 cursor-pointer group">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 ring-1 ring-amber-500/20 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <i data-lucide="clock" class="w-6 h-6"></i>
             </div>
             <div>
               <p class="text-xs font-medium text-[#6e6e73]">অপেক্ষমান (Pending)</p>
               <h3 class="text-2xl font-bold text-amber-600 tabular-nums tracking-tight" id="statPending">০</h3>
             </div>
-          </div>
+          </button>
 
-          <div class="apple-card p-5 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+          <button type="button" onclick="document.getElementById('filterStatus').value='Confirmed'; loadAppointments();" class="apple-card p-5 flex items-center gap-4 text-left hover:-translate-y-0.5 hover:border-emerald-300 transition-all duration-200 cursor-pointer group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 ring-1 ring-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <i data-lucide="check-circle" class="w-6 h-6"></i>
             </div>
             <div>
               <p class="text-xs font-medium text-[#6e6e73]">নিশ্চিতকৃত (Confirmed)</p>
               <h3 class="text-2xl font-bold text-emerald-600 tabular-nums tracking-tight" id="statConfirmed">০</h3>
             </div>
-          </div>
+          </button>
 
-          <div class="apple-card p-5 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+          <button type="button" onclick="document.getElementById('filterStatus').value='Completed'; loadAppointments();" class="apple-card p-5 flex items-center gap-4 text-left hover:-translate-y-0.5 hover:border-purple-300 transition-all duration-200 cursor-pointer group">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 ring-1 ring-purple-500/20 text-purple-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <i data-lucide="user-check" class="w-6 h-6"></i>
             </div>
             <div>
               <p class="text-xs font-medium text-[#6e6e73]">রোগী দেখা সম্পন্ন</p>
               <h3 class="text-2xl font-bold text-purple-600 tabular-nums tracking-tight" id="statCompleted">০</h3>
             </div>
-          </div>
+          </button>
         </div>
 
         <!-- Filter & Search Bar -->
