@@ -736,11 +736,13 @@ app.get('/prescription/:id', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'prescription.html'), sendFileOptions);
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(`🌿 চিশতিয়া হোমিও ক্লিনিক - পূর্ণাঙ্গ হেলথকেয়ার সিস্টেম চালু!`);
-  console.log(`📍 রোগী বুকিং পোর্টাল:  http://localhost:${PORT}`);
-  console.log(`🔐 ডাক্তার এডমিন প্যানেল: http://localhost:${PORT}/admin`);
-  console.log(`====================================================`);
+// Start Server after initializing database (Supabase or Local JSON)
+db.init().then(() => {
+  app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(`🌿 চিশতিয়া হোমিও ক্লিনিক - পূর্ণাঙ্গ হেলথকেয়ার সিস্টেম চালু!`);
+    console.log(`📍 রোগী বুকিং পোর্টাল:  http://localhost:${PORT}`);
+    console.log(`🔐 ডাক্তার এডমিন প্যানেল: http://localhost:${PORT}/admin`);
+    console.log(`====================================================`);
+  });
 });

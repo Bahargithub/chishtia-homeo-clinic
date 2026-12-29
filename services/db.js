@@ -68,20 +68,80 @@ function getDhakaDateStr(offsetDays = 0) {
   return target.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
 }
 
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY || '';
+const HAS_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
+
+const FILE_KEY_MAP = new Map([
+  [SETTINGS_FILE, 'settings'],
+  [APPOINTMENTS_FILE, 'appointments'],
+  [PRESCRIPTIONS_FILE, 'prescriptions'],
+  [CASES_FILE, 'cases'],
+  [INVENTORY_FILE, 'inventory'],
+  [FOLLOWUPS_FILE, 'followups']
+]);
+
+async function fetchFromSupabase(key) {
+  if (!HAS_SUPABASE) return null;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/clinic_store?key=eq.${encodeURIComponent(key)}&select=data`, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`
+      }
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length > 0 ? rows[0].data : null;
+  } catch (err) {
+    console.warn(`[Supabase] Failed to fetch ${key}:`, err.message);
+    return null;
+  }
+}
+
+async function syncToSupabase(key, data) {
+  if (!HAS_SUPABASE || !key) return;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/clinic_store?on_conflict=key`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        key,
+        data,
+        updated_at: new Date().toISOString()
+      })
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      console.warn(`[Supabase] Sync failed for ${key}:`, errText);
+    }
+  } catch (err) {
+    console.warn(`[Supabase] Sync error for ${key}:`, err.message);
+  }
+}
+
 function readJsonFile(filePath, defaultValue) {
+  const cached = jsonCache.get(filePath);
+  if (HAS_SUPABASE && cached && cached.fromSupabase) {
+    return cached.data;
+  }
   try {
     if (!fs.existsSync(filePath)) {
       writeJsonFile(filePath, defaultValue);
       return structuredClone(defaultValue);
     }
     const stat = fs.statSync(filePath);
-    const cached = jsonCache.get(filePath);
     if (cached && cached.mtimeMs === stat.mtimeMs) {
       return cached.data;
     }
     const raw = fs.readFileSync(filePath, 'utf-8');
     const parsed = JSON.parse(raw);
-    jsonCache.set(filePath, { mtimeMs: stat.mtimeMs, data: parsed });
+    jsonCache.set(filePath, { mtimeMs: stat.mtimeMs, data: parsed, fromSupabase: Boolean(cached && cached.fromSupabase) });
     return parsed;
   } catch (err) {
     console.error(`Error reading ${filePath}:`, err);
@@ -90,20 +150,51 @@ function readJsonFile(filePath, defaultValue) {
 }
 
 function writeJsonFile(filePath, data) {
+  const key = FILE_KEY_MAP.get(filePath);
+  if (HAS_SUPABASE && key) {
+    jsonCache.set(filePath, { mtimeMs: Date.now(), data, fromSupabase: true });
+    syncToSupabase(key, data);
+  }
   try {
     const tmpPath = `${filePath}.tmp-${process.pid}`;
     fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
     fs.renameSync(tmpPath, filePath);
     const stat = fs.statSync(filePath);
-    jsonCache.set(filePath, { mtimeMs: stat.mtimeMs, data });
+    jsonCache.set(filePath, { mtimeMs: stat.mtimeMs, data, fromSupabase: HAS_SUPABASE });
     return true;
   } catch (err) {
     console.error(`Error writing ${filePath}:`, err);
-    return false;
+    return HAS_SUPABASE;
   }
 }
 
 const db = {
+  async init() {
+    if (!HAS_SUPABASE) {
+      console.log('📁 Database mode: Local JSON files (data/*.json)');
+      return;
+    }
+    console.log('☁️  Database mode: Supabase Cloud Persistence');
+    const defaults = new Map([
+      [SETTINGS_FILE, DEFAULT_SETTINGS],
+      [APPOINTMENTS_FILE, []],
+      [PRESCRIPTIONS_FILE, []],
+      [CASES_FILE, []],
+      [INVENTORY_FILE, []],
+      [FOLLOWUPS_FILE, []]
+    ]);
+    for (const [filePath, key] of FILE_KEY_MAP.entries()) {
+      const remoteData = await fetchFromSupabase(key);
+      if (remoteData !== null) {
+        jsonCache.set(filePath, { mtimeMs: Date.now(), data: remoteData, fromSupabase: true });
+      } else {
+        const localData = readJsonFile(filePath, defaults.get(filePath));
+        jsonCache.set(filePath, { mtimeMs: Date.now(), data: localData, fromSupabase: true });
+        await syncToSupabase(key, localData);
+      }
+    }
+  },
+
   // Settings
   getSettings() {
     const rawSettings = readJsonFile(SETTINGS_FILE, DEFAULT_SETTINGS);
