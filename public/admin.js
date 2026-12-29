@@ -125,7 +125,7 @@ async function loadClinicSettings() {
       const s = data.settings;
       clinicSettingsCache = s;
       document.getElementById('dashClinicName').textContent = s.clinicName;
-      document.getElementById('dashDoctorName').textContent = `${s.doctorName} (${s.doctorDegree || s.doctorTitle || 'কনসালট্যান্ট হোমিওপ্যাথ'})`;
+      document.getElementById('dashDoctorName').textContent = `${s.doctorName} • ${s.doctorDegree || s.doctorTitle || 'কনসালট্যান্ট হোমিওপ্যাথ'}${s.doctorRegNo ? ' • ' + s.doctorRegNo : ''}`;
 
       // Settings Modal Fields
       document.getElementById('settingClinicName').value = s.clinicName || '';

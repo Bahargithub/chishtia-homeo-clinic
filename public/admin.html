@@ -39,8 +39,9 @@
         <img src="/images/doctor.jpg?v=2" alt="ডাঃ মোঃ আলাউদ্দিন" class="w-20 h-20 rounded-[22px] object-cover border border-black/10 shadow-md">
       </div>
       <h2 class="text-xl font-bold text-[#1d1d1f] tracking-tight">চিশতিয়া হোমিও ক্লিনিক</h2>
-      <p class="text-xs text-emerald-700 font-semibold mt-0.5">ডাঃ মোঃ আলাউদ্দীন • কন্ট্রোল প্যানেল</p>
-      <p class="text-[11px] text-[#86868b] mt-1 mb-6">অ্যাপয়েন্টমেন্ট, প্রেসক্রিপশন ও ইনভেন্টরি পরিচালনা</p>
+      <p class="text-xs text-emerald-700 font-semibold mt-0.5">ডাঃ মোঃ আলাউদ্দীন • কনসালট্যান্ট হোমিওপ্যাথ</p>
+      <p class="text-[11px] text-[#4b635a] mt-0.5">বি.এ., ডি.এইচ.এম.এস (বি.এইচ.বি) ঢাকা • গভঃ রেজি. নং-২২৯৩৭</p>
+      <p class="text-[11px] text-[#86868b] mt-1 mb-6">বায়েজিদ বোস্তামী, চট্টগ্রাম • কন্ট্রোল প্যানেল</p>
       
       <form id="loginForm" class="space-y-4">
         <div>
@@ -290,7 +291,7 @@
             <p class="text-xs text-[#6e6e73]">মায়াজম, গরমকাতর/শীতকাতর, মানসিক লক্ষণ ও খাদ্য রুচির বিবরণ</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <input type="tel" id="caseSearchInput" placeholder="রোগীর মোবাইল নম্বর দিন..." class="apple-input px-3.5 py-2 text-xs w-48 font-mono tabular-nums">
+            <input type="tel" id="caseSearchInput" placeholder="রোগীর মোবাইল নম্বর দিন..." onkeypress="if(event.key==='Enter') searchCaseByPhone()" class="apple-input px-3.5 py-2 text-xs w-48 font-mono tabular-nums">
             <button onclick="searchCaseByPhone()" class="apple-primary-btn px-4 py-2 text-xs font-semibold flex items-center gap-1.5">
               <i data-lucide="search" class="w-3.5 h-3.5"></i>
               <span>কেস খুঁজুন</span>
@@ -416,7 +417,7 @@
           <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 font-serif text-xl font-bold flex items-center justify-center">℞</span>
           <div>
             <h3 class="text-base font-bold text-[#1d1d1f]">ডিজিটাল হোমিওপ্যাথিক প্রেসক্রিপশন জেনারেটর</h3>
-            <p class="text-[11px] text-[#6e6e73]">চিশতিয়া হোমিও ক্লিনিক • ডাঃ মোঃ আলাউদ্দীন</p>
+            <p class="text-[11px] text-[#6e6e73]">চিশতিয়া হোমিও ক্লিনিক • ডাঃ মোঃ আলাউদ্দীন (কনসালট্যান্ট হোমিওপ্যাথ • গভঃ রেজি. নং-২২৯৩৭)</p>
           </div>
         </div>
         <button onclick="closePrescriptionModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-black/[0.05] rounded-full transition">
