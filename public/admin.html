@@ -100,25 +100,25 @@
       <!-- Segmented Apple Navigation Tabs -->
       <div class="border-t border-black/[0.06] bg-[#fbfbfd]/80 px-4 sm:px-6 py-2 overflow-x-auto">
         <div class="max-w-7xl mx-auto">
-          <div class="apple-segmented inline-flex items-center gap-1 text-xs whitespace-nowrap">
-            <button onclick="switchTab('appointments')" id="tabBtn-appointments" class="tab-btn tab-active px-4 py-1.5 font-semibold flex items-center gap-1.5">
+          <div class="apple-segmented inline-flex items-center gap-1.5 text-xs whitespace-nowrap">
+            <button onclick="switchTab('appointments')" id="tabBtn-appointments" class="tab-btn tab-emerald tab-active px-4 py-2 font-bold flex items-center gap-1.5">
               <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
               <span>শিডিউল ও অ্যাপয়েন্টমেন্ট</span>
             </button>
-            <button onclick="switchTab('prescriptions')" id="tabBtn-prescriptions" class="tab-btn px-4 py-1.5 font-semibold flex items-center gap-1.5">
+            <button onclick="switchTab('prescriptions')" id="tabBtn-prescriptions" class="tab-btn tab-sky px-4 py-2 font-bold flex items-center gap-1.5">
               <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
               <span>ডিজিটাল প্রেসক্রিপশন</span>
             </button>
-            <button onclick="switchTab('cases')" id="tabBtn-cases" class="tab-btn px-4 py-1.5 font-semibold flex items-center gap-1.5">
+            <button onclick="switchTab('cases')" id="tabBtn-cases" class="tab-btn tab-purple px-4 py-2 font-bold flex items-center gap-1.5">
               <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
               <span>হোমিও কেস টেকিং শিট</span>
             </button>
-            <button onclick="switchTab('inventory')" id="tabBtn-inventory" class="tab-btn px-4 py-1.5 font-semibold flex items-center gap-1.5">
+            <button onclick="switchTab('inventory')" id="tabBtn-inventory" class="tab-btn tab-amber px-4 py-2 font-bold flex items-center gap-1.5">
               <i data-lucide="package" class="w-3.5 h-3.5"></i>
               <span>ওষুধ ইনভেন্টরি ও স্টক</span>
               <span id="lowStockBadge" class="hidden bg-rose-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold tabular-nums">0</span>
             </button>
-            <button onclick="switchTab('followups')" id="tabBtn-followups" class="tab-btn px-4 py-1.5 font-semibold flex items-center gap-1.5">
+            <button onclick="switchTab('followups')" id="tabBtn-followups" class="tab-btn tab-rose px-4 py-2 font-bold flex items-center gap-1.5">
               <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
               <span>ফলো-আপ রিমাইন্ডার</span>
             </button>
@@ -140,7 +140,7 @@
               <i data-lucide="calendar" class="w-6 h-6"></i>
             </div>
             <div>
-              <p class="text-xs font-medium text-[#6e6e73]">আজকের মোট শিডিউল</p>
+              <p class="text-xs font-bold text-[#4b635a]">আজকের মোট শিডিউল</p>
               <h3 class="text-2xl font-bold text-[#1d1d1f] tabular-nums tracking-tight" id="statTodayTotal">০</h3>
             </div>
           </button>
@@ -150,7 +150,7 @@
               <i data-lucide="clock" class="w-6 h-6"></i>
             </div>
             <div>
-              <p class="text-xs font-medium text-[#6e6e73]">অপেক্ষমান (Pending)</p>
+              <p class="text-xs font-bold text-[#4b635a]">অপেক্ষমান (Pending)</p>
               <h3 class="text-2xl font-bold text-amber-600 tabular-nums tracking-tight" id="statPending">০</h3>
             </div>
           </button>
@@ -160,7 +160,7 @@
               <i data-lucide="check-circle" class="w-6 h-6"></i>
             </div>
             <div>
-              <p class="text-xs font-medium text-[#6e6e73]">নিশ্চিতকৃত (Confirmed)</p>
+              <p class="text-xs font-bold text-[#4b635a]">নিশ্চিতকৃত (Confirmed)</p>
               <h3 class="text-2xl font-bold text-emerald-600 tabular-nums tracking-tight" id="statConfirmed">০</h3>
             </div>
           </button>
@@ -170,7 +170,7 @@
               <i data-lucide="user-check" class="w-6 h-6"></i>
             </div>
             <div>
-              <p class="text-xs font-medium text-[#6e6e73]">রোগী দেখা সম্পন্ন</p>
+              <p class="text-xs font-bold text-[#4b635a]">রোগী দেখা সম্পন্ন</p>
               <h3 class="text-2xl font-bold text-purple-600 tabular-nums tracking-tight" id="statCompleted">০</h3>
             </div>
           </button>
