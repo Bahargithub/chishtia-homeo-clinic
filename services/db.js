@@ -68,8 +68,10 @@ function getDhakaDateStr(offsetDays = 0) {
   return target.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
 }
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY || '';
+const rawSupabaseUrl = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+const dashboardMatch = /^https?:\/\/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i.exec(rawSupabaseUrl);
+const SUPABASE_URL = dashboardMatch ? `https://${dashboardMatch[1]}.supabase.co` : rawSupabaseUrl;
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY || '').trim();
 const HAS_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 const FILE_KEY_MAP = new Map([
@@ -94,7 +96,7 @@ async function fetchFromSupabase(key) {
     const rows = await res.json();
     return Array.isArray(rows) && rows.length > 0 ? rows[0].data : null;
   } catch (err) {
-    console.warn(`[Supabase] Failed to fetch ${key}:`, err.message);
+    console.warn(`[Supabase] Failed to fetch ${key}:`, err.cause?.message || err.cause || err.message);
     return null;
   }
 }
@@ -121,7 +123,7 @@ async function syncToSupabase(key, data) {
       console.warn(`[Supabase] Sync failed for ${key}:`, errText);
     }
   } catch (err) {
-    console.warn(`[Supabase] Sync error for ${key}:`, err.message);
+    console.warn(`[Supabase] Sync error for ${key}:`, err.cause?.message || err.cause || err.message);
   }
 }
 
